@@ -1,0 +1,5 @@
+pt-BR:
+  routes:
+    new: nova
+    edit: editar
+    categories: categorias
