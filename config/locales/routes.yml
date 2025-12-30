@@ -8,6 +8,8 @@ pt-BR:
     sign_up: cadastrar
     sign_out: sair
     password: senha
+    passwords: senhas
     cancel: cancelar
     confirmation: confirmacao
     unlock: desbloquear
+    check_email: verificar_email
