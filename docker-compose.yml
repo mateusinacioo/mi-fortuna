@@ -1,0 +1,43 @@
+x-rails: &rails
+  build:
+    context: .
+    dockerfile: Dockerfile.dev
+  volumes:
+    - .:/rails
+    - bundle_cache:/usr/local/bundle
+  environment:
+    RAILS_ENV: development
+    DATABASE_URL: postgres://postgres:postgres@postgres:5432/mi_fortuna_development
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  puma:
+    <<: *rails
+    container_name: mi-fortuna-puma
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+
+  postgres:
+    container_name: mi-fortuna-postgres
+    image: postgres:17-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: mi_fortuna_development
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  bundle_cache:
