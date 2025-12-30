@@ -1,0 +1,24 @@
+pt-BR:
+  categories:
+    index:
+      title: Categorias
+      new: Nova categoria
+      show: Ver esta categoria
+    show:
+      title: Categoria
+      edit: Editar esta categoria
+      back: Voltar para categorias
+      destroy: Excluir esta categoria
+      confirm_destroy: Tem certeza?
+    new:
+      title: Nova Categoria
+    edit:
+      title: Editar Categoria
+    form:
+      errors:
+        one: "%{count} erro impediu esta categoria de ser salva:"
+        other: "%{count} erros impediram esta categoria de ser salva:"
+    flash:
+      created: Categoria criada com sucesso.
+      updated: Categoria atualizada com sucesso.
+      destroyed: Categoria excluída com sucesso.
