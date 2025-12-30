@@ -1,0 +1,13 @@
+pt-BR:
+  routes:
+    new: nova
+    edit: editar
+    categories: categorias
+    users: usuarios
+    sign_in: entrar
+    sign_up: cadastrar
+    sign_out: sair
+    password: senha
+    cancel: cancelar
+    confirmation: confirmacao
+    unlock: desbloquear

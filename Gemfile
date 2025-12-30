@@ -10,6 +10,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 gem "rails-i18n", "~> 8.0.0"
 gem "route_translator"
+gem "devise", "~> 4.9"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
