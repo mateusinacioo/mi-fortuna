@@ -1,0 +1,31 @@
+<h2 class="text-2xl font-bold text-[rgb(16,95,13)] mb-8">Esqueceu sua senha?</h2>
+
+<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+  <%= render "users/shared/error_messages", resource: resource %>
+
+  <div class="mb-4 max-w-md">
+    <%= f.label :email, "Insira seu e-mail:", class: "block text-gray-700 text-sm mb-2" %>
+    <div class="flex items-center gap-2">
+      <%= f.email_field :email, autofocus: true, autocomplete: "email",
+          class: "flex-1 px-4 py-3 bg-green-50 border border-green-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" %>
+      <button type="submit" class="w-10 h-10 bg-green-500 hover:bg-green-600 rounded-lg flex items-center justify-center cursor-pointer transition duration-200 shrink-0">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <p class="text-gray-500 text-sm mb-8 max-w-md">
+    Dentro de alguns instantes você receberá um e-mail com instruções para redefinição de senha.
+  </p>
+<% end %>
+
+<div class="mt-6">
+  <%= link_to new_session_path(resource_name), class: "inline-flex items-center px-4 py-2 border border-[rgb(16,95,13)] text-[rgb(16,95,13)] hover:bg-green-50 rounded-lg font-medium transition duration-200" do %>
+    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+    </svg>
+    Voltar
+  <% end %>
+</div>
