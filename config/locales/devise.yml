@@ -2,6 +2,9 @@ pt-BR:
   activerecord:
     attributes:
       user:
+        name: Nome
+        birthdate: Data de Nascimento
+        avatar: Foto
         confirmation_sent_at: Confirmação enviada em
         confirmation_token: Token de confirmação
         confirmed_at: Confirmado em
@@ -16,7 +19,7 @@ pt-BR:
         last_sign_in_ip: Último IP de acesso
         locked_at: Bloqueado em
         password: Senha
-        password_confirmation: Confirme sua senha
+        password_confirmation: Confirmação de senha
         remember_created_at: Lembrar criado em
         remember_me: Lembre-se de mim
         reset_password_sent_at: Resetar senha enviado em
