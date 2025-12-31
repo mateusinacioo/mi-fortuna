@@ -88,3 +88,27 @@ bin/rails server
 ```
 
 6. Acesse http://localhost:3000
+
+## Dados de Seed
+
+O seed cria dados iniciais para desenvolvimento:
+
+### Com Docker
+
+```bash
+docker compose exec puma bin/rails db:seed
+```
+
+### Sem Docker
+
+```bash
+bin/rails db:seed
+```
+
+### Dados criados
+
+- **Usuário**: dev@example.com (senha: 123456)
+- **13 Categorias** com orçamentos para Jan/Fev/Mar de 2026
+- **2 Receitas**
+
+> **Atenção**: O seed limpa o banco antes de criar os dados!
