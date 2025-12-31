@@ -1,0 +1,67 @@
+<div data-category-modal-target="modal" class="fixed inset-0 z-50 hidden">
+  <!-- Overlay -->
+  <div class="fixed inset-0 bg-black/50" data-action="click->category-modal#closeOnOverlay"></div>
+
+  <!-- Modal Content -->
+  <div class="fixed inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md relative">
+      <!-- Botão Fechar -->
+      <button type="button"
+              data-action="click->category-modal#close"
+              class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Header -->
+      <div class="p-6 pb-4">
+        <h2 class="text-lg font-semibold text-gray-800 text-center">Categoria</h2>
+      </div>
+
+      <!-- Form -->
+      <form data-category-modal-target="form" data-action="submit->category-modal#submit" class="px-6 pb-6">
+        <input type="hidden" data-category-modal-target="id">
+
+        <div data-category-modal-target="errors" class="hidden bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+          <p class="text-sm text-red-700"></p>
+        </div>
+
+        <div class="mb-4">
+          <label for="category-name" class="block text-sm text-gray-600 mb-1">Nome da categoria</label>
+          <input type="text"
+                 id="category-name"
+                 data-category-modal-target="name"
+                 class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                 required>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex items-center gap-6">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio"
+                     name="status"
+                     value="active"
+                     data-category-modal-target="statusActive"
+                     class="w-4 h-4 text-green-500 focus:ring-green-500"
+                     checked>
+              <span class="text-sm text-gray-700">Ativar</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio"
+                     name="status"
+                     value="inactive"
+                     data-category-modal-target="statusInactive"
+                     class="w-4 h-4 text-green-500 focus:ring-green-500">
+              <span class="text-sm text-gray-700">Desativar</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition cursor-pointer">
+          Salvar
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
