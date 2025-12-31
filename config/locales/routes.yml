@@ -3,6 +3,9 @@ pt-BR:
     new: nova
     edit: editar
     categories: categorias
+    budgets: orcamento
+    copy_previous: copiar_anterior
+    update: atualizar
     users: usuarios
     sign_in: entrar
     sign_up: cadastrar

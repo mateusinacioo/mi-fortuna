@@ -223,3 +223,12 @@ pt-BR:
       long: "%d de %B de %Y, %H:%M"
       short: "%d de %B, %H:%M"
     pm: pm
+  budgets:
+    flash:
+      updated: Orçamento salvo com sucesso
+      copied: Orçamento copiado do mês anterior
+  categories:
+    flash:
+      created: Categoria criada com sucesso
+      updated: Categoria atualizada com sucesso
+      destroyed: Categoria excluída com sucesso
