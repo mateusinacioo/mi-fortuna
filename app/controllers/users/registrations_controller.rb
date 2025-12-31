@@ -12,4 +12,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
       super
     end
   end
+
+  def account_update_params
+    params.require(:user).permit(:name, :email, :birthdate, :avatar, :password, :password_confirmation, :current_password)
+  end
 end
