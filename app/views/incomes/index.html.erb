@@ -3,7 +3,7 @@
 <div class="min-h-[calc(100vh-64px)] flex" data-controller="income-modal" data-action="keydown@window->income-modal#closeOnEscape">
   <%= render "shared/sidebar" %>
 
-  <div class="flex-1 p-6">
+  <div class="flex-1 p-6 pb-20">
     <div class="bg-white rounded-2xl shadow-sm h-full flex flex-col">
       <!-- Cabeçalho -->
       <div class="p-8 pb-6">
@@ -78,13 +78,14 @@
         </table>
       </div>
 
-      <!-- Footer com Total -->
-      <div class="bg-primary text-white px-8 py-4 flex justify-between items-center rounded-b-2xl">
-        <span class="text-lg font-medium">Total de Receitas</span>
-        <span class="text-2xl font-bold"><%= format_brl(@total) %></span>
-      </div>
     </div>
   </div>
 
   <%= render "incomes/modal" %>
+</div>
+
+<!-- Footer com Total (fixo no bottom) -->
+<div class="fixed bottom-0 left-0 right-0 bg-primary text-white px-8 py-4 flex justify-between items-center rounded-t-2xl">
+  <span class="text-lg font-medium">Total de Receitas</span>
+  <span class="text-2xl font-bold"><%= format_brl(@total) %></span>
 </div>
