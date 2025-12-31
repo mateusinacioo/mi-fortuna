@@ -21,6 +21,12 @@ services:
     stdin_open: true
     tty: true
 
+  tailwind:
+    <<: *rails
+    container_name: mi-fortuna-tailwind
+    command: bin/rails tailwindcss:watch
+    tty: true
+
   postgres:
     container_name: mi-fortuna-postgres
     image: postgres:17-alpine
