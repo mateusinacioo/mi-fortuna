@@ -1,43 +1,72 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<% content_for :full_width, true %>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+<div class="flex min-h-[calc(100vh-64px)]">
+  <%= render "shared/sidebar" %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+  <!-- Conteúdo Principal -->
+  <div class="flex-1 p-4 pt-6">
+    <div class="bg-white rounded-2xl p-8 shadow-sm min-h-full">
+      <div class="max-w-lg mx-auto pt-8">
+        <!-- Avatar -->
+        <div class="flex justify-center mb-8">
+          <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+        </div>
+
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+          <%= render "users/shared/error_messages", resource: resource %>
+
+          <div class="space-y-5">
+            <div>
+              <%= f.label :name, "Nome", class: "block text-sm text-gray-600 mb-1" %>
+              <%= f.text_field :name, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "name" %>
+            </div>
+
+            <div>
+              <%= f.label :birthdate, "Data de Nascimento", class: "block text-sm text-gray-600 mb-1" %>
+              <%= f.date_field :birthdate, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500" %>
+            </div>
+
+            <div>
+              <%= f.label :email, "Email", class: "block text-sm text-gray-600 mb-1" %>
+              <%= f.email_field :email, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "email" %>
+            </div>
+
+            <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+              <p class="text-sm text-yellow-600">Aguardando confirmação para: <%= resource.unconfirmed_email %></p>
+            <% end %>
+
+            <!-- Seção de Alteração de Senha -->
+            <div class="border-t border-gray-200 pt-6 mt-6">
+              <h3 class="text-sm font-medium text-gray-700 mb-4">Alterar Senha (opcional)</h3>
+
+              <div class="space-y-4">
+                <div>
+                  <%= f.label :current_password, "Senha Atual", class: "block text-sm text-gray-600 mb-1" %>
+                  <%= f.password_field :current_password, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "current-password", placeholder: "Necessário para alterar a senha" %>
+                </div>
+
+                <div>
+                  <%= f.label :password, "Nova Senha", class: "block text-sm text-gray-600 mb-1" %>
+                  <%= f.password_field :password, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "new-password", placeholder: "Deixe em branco para não alterar" %>
+                </div>
+
+                <div>
+                  <%= f.label :password_confirmation, "Confirmar Nova Senha", class: "block text-sm text-gray-600 mb-1" %>
+                  <%= f.password_field :password_confirmation, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "new-password" %>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <%= f.submit "Salvar", class: "w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition cursor-pointer" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
   </div>
-
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
-
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
-    <% end %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>

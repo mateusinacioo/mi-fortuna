@@ -11,6 +11,8 @@ class ApplicationController < ActionController::Base
     if devise_controller?
       if controller_name == "passwords" || controller_name == "confirmations"
         "devise_simple"
+      elsif controller_name == "registrations" && (action_name == "edit" || action_name == "update")
+        "application"
       else
         "devise"
       end
