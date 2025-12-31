@@ -38,17 +38,17 @@
 
           <div class="space-y-5">
             <div>
-              <%= f.label :name, "Nome", class: "block text-sm text-gray-600 mb-1" %>
+              <%= f.label :name, class: "block text-sm text-gray-600 mb-1" %>
               <%= f.text_field :name, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "name" %>
             </div>
 
             <div>
-              <%= f.label :birthdate, "Data de Nascimento", class: "block text-sm text-gray-600 mb-1" %>
+              <%= f.label :birthdate, class: "block text-sm text-gray-600 mb-1" %>
               <%= f.date_field :birthdate, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500" %>
             </div>
 
             <div>
-              <%= f.label :email, "Email", class: "block text-sm text-gray-600 mb-1" %>
+              <%= f.label :email, class: "block text-sm text-gray-600 mb-1" %>
               <%= f.email_field :email, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "email" %>
             </div>
 
@@ -62,17 +62,17 @@
 
               <div class="space-y-4">
                 <div>
-                  <%= f.label :current_password, "Senha Atual", class: "block text-sm text-gray-600 mb-1" %>
-                  <%= f.password_field :current_password, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "current-password", placeholder: "Necessário para alterar a senha" %>
+                  <%= f.label :current_password, class: "block text-sm text-gray-600 mb-1" %>
+                  <%= f.password_field :current_password, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "current-password", placeholder: t("devise.registrations.edit.we_need_your_current_password_to_confirm_your_changes") %>
                 </div>
 
                 <div>
-                  <%= f.label :password, "Nova Senha", class: "block text-sm text-gray-600 mb-1" %>
-                  <%= f.password_field :password, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "new-password", placeholder: "Deixe em branco para não alterar" %>
+                  <%= f.label :password, t("devise.passwords.edit.new_password"), class: "block text-sm text-gray-600 mb-1" %>
+                  <%= f.password_field :password, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "new-password", placeholder: t("devise.registrations.edit.leave_blank_if_you_don_t_want_to_change_it") %>
                 </div>
 
                 <div>
-                  <%= f.label :password_confirmation, "Confirmar Nova Senha", class: "block text-sm text-gray-600 mb-1" %>
+                  <%= f.label :password_confirmation, class: "block text-sm text-gray-600 mb-1" %>
                   <%= f.password_field :password_confirmation, class: "w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500", autocomplete: "new-password" %>
                 </div>
               </div>
