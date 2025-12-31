@@ -7,24 +7,22 @@
   ]
 %>
 
-<div class="min-h-[calc(100vh-64px)] flex flex-col">
-  <div class="flex flex-1">
-    <%= render "shared/sidebar" %>
+<div class="min-h-[calc(100vh-64px)] flex">
+  <%= render "shared/sidebar" %>
 
-    <!-- Conteúdo Principal -->
-    <div class="flex-1 p-6 flex flex-col">
-      <div class="bg-white rounded-2xl shadow-sm flex-1 flex flex-col">
+  <div class="flex-1 p-6">
+    <div class="bg-white rounded-2xl shadow-sm h-full flex flex-col">
         <!-- Cabeçalho -->
         <div class="p-8 pb-6">
           <h1 class="text-xl font-semibold text-gray-800 text-center mb-6">Orçamento Mensal</h1>
 
           <!-- Seletores e Botões -->
-          <div class="flex items-end gap-4">
+          <div class="flex items-end gap-4" data-controller="budget-selector" data-budget-selector-base-path-value="<%= budgets_path %>">
             <!-- Seletor de Mês -->
             <div>
               <label class="block text-xs text-gray-500 mb-1">Mês</label>
               <div class="relative">
-                <select id="month-selector" class="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                <select data-budget-selector-target="month" data-action="change->budget-selector#changeDate" class="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
                   <% (1..12).each do |m| %>
                     <option value="<%= m %>" <%= "selected" if m == @month %>><%= month_names[m] %></option>
                   <% end %>
@@ -41,7 +39,7 @@
             <div>
               <label class="block text-xs text-gray-500 mb-1">Ano</label>
               <div class="relative">
-                <select id="year-selector" class="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                <select data-budget-selector-target="year" data-action="change->budget-selector#changeDate" class="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
                   <% ((Date.current.year - 2)..(Date.current.year + 2)).each do |y| %>
                     <option value="<%= y %>" <%= "selected" if y == @year %>><%= y %></option>
                   <% end %>
@@ -111,20 +109,10 @@
     </div>
   </div>
 
-  <!-- Footer com Total -->
-  <div class="bg-primary text-white px-8 py-4 flex justify-between items-center rounded-t-2xl">
-    <span class="text-lg font-medium">Total Limite de Gastos</span>
-    <span class="text-2xl font-bold"><%= format_brl(@total_limit) %></span>
-  </div>
 </div>
 
-<script>
-  document.getElementById('month-selector').addEventListener('change', updateUrl);
-  document.getElementById('year-selector').addEventListener('change', updateUrl);
-
-  function updateUrl() {
-    const month = document.getElementById('month-selector').value;
-    const year = document.getElementById('year-selector').value;
-    window.location.href = '<%= budgets_path %>?year=' + year + '&month=' + month;
-  }
-</script>
+<!-- Footer com Total (fixo no bottom) -->
+<div class="fixed bottom-0 left-0 right-0 bg-primary text-white px-8 py-4 flex justify-between items-center rounded-t-2xl">
+  <span class="text-lg font-medium">Total Limite de Gastos</span>
+  <span class="text-2xl font-bold"><%= format_brl(@total_limit) %></span>
+</div>
