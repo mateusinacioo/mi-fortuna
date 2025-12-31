@@ -1,0 +1,90 @@
+<% content_for :full_width, true %>
+
+<div class="min-h-[calc(100vh-64px)] flex" data-controller="income-modal" data-action="keydown@window->income-modal#closeOnEscape">
+  <%= render "shared/sidebar" %>
+
+  <div class="flex-1 p-6">
+    <div class="bg-white rounded-2xl shadow-sm h-full flex flex-col">
+      <!-- Cabeçalho -->
+      <div class="p-8 pb-6">
+        <h1 class="text-xl font-semibold text-gray-800 text-center mb-6">Cadastro de Receitas</h1>
+
+        <div class="flex items-end justify-between gap-4">
+          <!-- Campo de Pesquisa -->
+          <%= form_with url: incomes_path, method: :get, local: true, class: "flex gap-2 items-end" do |f| %>
+            <div>
+              <label class="block text-xs text-gray-500 mb-1">Pesquisar receita</label>
+              <%= text_field_tag :search, params[:search],
+                  class: "w-96 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" %>
+            </div>
+            <button type="submit" class="h-10 bg-green-500 text-white px-4 rounded-lg hover:bg-green-600 transition">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+          <% end %>
+
+          <!-- Botão Criar Novo -->
+          <button type="button"
+                  data-action="click->income-modal#open"
+                  class="h-10 bg-green-500 text-white px-4 rounded-lg hover:bg-green-600 transition flex items-center gap-2">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Criar Novo
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="flex-1 px-8 overflow-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="text-left text-sm text-gray-500 border-b">
+              <th class="pb-3 w-12"></th>
+              <th class="pb-3">Receitas</th>
+              <th class="pb-3">Valor</th>
+              <th class="pb-3 w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @incomes.each do |income| %>
+              <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="py-3">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-green-500 focus:ring-green-500">
+                </td>
+                <td class="py-3 text-gray-800"><%= income.name %></td>
+                <td class="py-3"><%= format_brl(income.value) %></td>
+                <td class="py-3">
+                  <button type="button"
+                          data-action="click->income-modal#open"
+                          data-income-modal-id-param="<%= income.id %>"
+                          data-income-modal-name-param="<%= income.name %>"
+                          data-income-modal-value-param="<%= income.value %>"
+                          class="text-green-500 hover:text-green-600">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            <% end %>
+            <% if @incomes.empty? %>
+              <tr>
+                <td colspan="4" class="py-8 text-center text-gray-500">Nenhuma receita encontrada</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Footer com Total -->
+      <div class="bg-primary text-white px-8 py-4 flex justify-between items-center rounded-b-2xl">
+        <span class="text-lg font-medium">Total de Receitas</span>
+        <span class="text-2xl font-bold"><%= format_brl(@total) %></span>
+      </div>
+    </div>
+  </div>
+
+  <%= render "incomes/modal" %>
+</div>
