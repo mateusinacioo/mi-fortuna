@@ -1,7 +1,9 @@
 class BudgetsController < ApplicationController
+  include SidebarData
+
+  before_action :set_period, :set_sidebar_data, only: [ :index ]
+
   def index
-    @year = params[:year]&.to_i || Date.current.year
-    @month = params[:month]&.to_i || Date.current.month
     @categories = current_user.categories.active.order(:name)
     @budgets = CategoryBudget.joins(:category)
                              .where(categories: { user_id: current_user.id })

@@ -12,7 +12,7 @@
         <%= link_to "Início", root_path, class: "px-4 py-2 text-gray-700 hover:bg-green-100 rounded-lg transition" %>
 
         <div class="relative group">
-          <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+          <button class="px-4 py-2 text-gray-700 rounded-lg hover:bg-green-100 group-hover:bg-green-100 transition">
             Cadastros
           </button>
           <div class="absolute left-0 top-full pt-1 hidden group-hover:block w-48 z-10">
@@ -20,11 +20,12 @@
               <%= link_to "Receitas", incomes_path, class: "block px-4 py-2 text-gray-700 hover:bg-green-50" %>
               <%= link_to "Categorias", categories_path, class: "block px-4 py-2 text-gray-700 hover:bg-green-50" %>
               <%= link_to "Orçamento", budgets_path, class: "block px-4 py-2 text-gray-700 hover:bg-green-50" %>
+              <%= link_to "Cartão de Crédito", cards_path, class: "block px-4 py-2 text-gray-700 hover:bg-green-50" %>
             </div>
           </div>
         </div>
 
-        <%= link_to "Despesas", "#", class: "px-4 py-2 text-gray-700 hover:bg-green-100 rounded-lg transition" %>
+        <%= link_to "Despesas", expenses_path, class: "px-4 py-2 text-gray-700 hover:bg-green-100 rounded-lg transition" %>
         <%= link_to "Poupança", "#", class: "px-4 py-2 text-gray-700 hover:bg-green-100 rounded-lg transition" %>
         <%= link_to "Indicadores", "#", class: "px-4 py-2 text-gray-700 hover:bg-green-100 rounded-lg transition" %>
         <%= link_to "Curso", "#", class: "px-4 py-2 text-gray-700 hover:bg-green-100 rounded-lg transition" %>

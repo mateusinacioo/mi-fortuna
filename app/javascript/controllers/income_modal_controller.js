@@ -1,18 +1,27 @@
 import { Controller } from "@hotwired/stimulus"
-import { formatBRL, parseBRL } from "utils/currency"
+import { formatBRL } from "utils/currency"
 
 export default class extends Controller {
-  static targets = ["modal", "form", "id", "name", "value", "errors"]
+  static targets = [
+    "modal", "form", "method", "id", "name", "value", "receivedDate",
+    "recurring", "recurringFields", "recurringCount", "recurringInterval"
+  ]
 
   open(event) {
-    const { id, name, value } = event.params
+    const { id, name, value, receivedDate } = event.params
 
-    this.resetForm()
+    this.formTarget.reset()
     this.idTarget.value = id || ""
     this.nameTarget.value = name || ""
-
-    // Formata o valor para exibição (ex: 2500.0 -> 2.500,00)
     this.valueTarget.value = value ? formatBRL(value) : ""
+    this.receivedDateTarget.value = receivedDate || new Date().toISOString().split("T")[0]
+
+    // Reset recurring fields
+    this.recurringTarget.checked = false
+    this.recurringFieldsTarget.classList.add("hidden")
+
+    this.methodTarget.value = id ? "patch" : "post"
+    this.formTarget.action = id ? `/receitas/${id}` : "/receitas"
 
     this.modalTarget.classList.remove("hidden")
     this.nameTarget.focus()
@@ -34,49 +43,11 @@ export default class extends Controller {
     }
   }
 
-  async submit(event) {
-    event.preventDefault()
-
-    const id = this.idTarget.value
-    const isEdit = id !== ""
-    const url = isEdit ? `/receitas/${id}` : "/receitas"
-    const method = isEdit ? "PATCH" : "POST"
-
-    try {
-      const response = await fetch(url, {
-        method: method,
-        headers: {
-          "Content-Type": "application/json",
-          "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content,
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          income: {
-            name: this.nameTarget.value,
-            value: parseBRL(this.valueTarget.value)
-          }
-        })
-      })
-
-      const data = await response.json()
-
-      if (response.ok) {
-        window.location.reload()
-      } else {
-        this.showErrors(data.errors)
-      }
-    } catch (error) {
-      this.showErrors(["Erro ao salvar receita"])
+  toggleRecurring() {
+    if (this.recurringTarget.checked) {
+      this.recurringFieldsTarget.classList.remove("hidden")
+    } else {
+      this.recurringFieldsTarget.classList.add("hidden")
     }
-  }
-
-  showErrors(errors) {
-    this.errorsTarget.querySelector("p").textContent = errors.join(", ")
-    this.errorsTarget.classList.remove("hidden")
-  }
-
-  resetForm() {
-    this.formTarget.reset()
-    this.errorsTarget.classList.add("hidden")
   }
 }

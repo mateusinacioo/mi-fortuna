@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_31_175354) do
+ActiveRecord::Schema[8.0].define(version: 2026_01_24_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_31_175354) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "cards", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.integer "due_day", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "name"], name: "index_cards_on_user_id_and_name", unique: true
+    t.index ["user_id"], name: "index_cards_on_user_id"
+  end
+
   create_table "categories", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "name", null: false
@@ -63,12 +73,34 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_31_175354) do
     t.index ["category_id"], name: "index_category_budgets_on_category_id"
   end
 
+  create_table "expenses", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "category_id", null: false
+    t.string "name", null: false
+    t.decimal "value", precision: 10, scale: 2, null: false
+    t.date "purchase_date", null: false
+    t.integer "status", default: 0, null: false
+    t.boolean "recurring", default: false, null: false
+    t.integer "recurring_count"
+    t.integer "recurring_interval"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_expenses_on_category_id"
+    t.index ["user_id", "purchase_date"], name: "index_expenses_on_user_id_and_purchase_date"
+    t.index ["user_id"], name: "index_expenses_on_user_id"
+  end
+
   create_table "incomes", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "name"
     t.decimal "value", precision: 10, scale: 2, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.date "received_date", default: -> { "CURRENT_DATE" }, null: false
+    t.boolean "recurring", default: false, null: false
+    t.integer "recurring_count"
+    t.integer "recurring_interval"
+    t.index ["user_id", "received_date"], name: "index_incomes_on_user_id_and_received_date"
     t.index ["user_id"], name: "index_incomes_on_user_id"
   end
 
@@ -88,7 +120,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_31_175354) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "cards", "users"
   add_foreign_key "categories", "users"
   add_foreign_key "category_budgets", "categories"
+  add_foreign_key "expenses", "categories"
+  add_foreign_key "expenses", "users"
   add_foreign_key "incomes", "users"
 end

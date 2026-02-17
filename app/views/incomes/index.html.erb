@@ -9,14 +9,17 @@
       <div class="p-8 pb-6">
         <h1 class="text-xl font-semibold text-gray-800 text-center mb-6">Cadastro de Receitas</h1>
 
-        <div class="flex items-end justify-between gap-4">
+        <!-- Navegador de Meses -->
+        <%= render "shared/month_navigator", base_path: incomes_path, year: @year, month: @month %>
+
+        <div class="flex items-center justify-between gap-4 mt-6">
           <!-- Campo de Pesquisa -->
-          <%= form_with url: incomes_path, method: :get, local: true, class: "flex gap-2 items-end" do |f| %>
-            <div>
-              <label class="block text-xs text-gray-500 mb-1">Pesquisar receita</label>
-              <%= text_field_tag :search, params[:search],
-                  class: "w-96 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" %>
-            </div>
+          <%= form_with url: incomes_path(year: @year, month: @month), method: :get, local: true, class: "flex gap-2 items-center" do |f| %>
+            <%= hidden_field_tag :year, @year %>
+            <%= hidden_field_tag :month, @month %>
+            <%= text_field_tag :search, params[:search],
+                placeholder: "Pesquisar receita...",
+                class: "w-64 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" %>
             <button type="submit" class="h-10 bg-green-500 text-white px-4 rounded-lg hover:bg-green-600 transition">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -41,8 +44,8 @@
         <table class="w-full">
           <thead>
             <tr class="text-left text-sm text-gray-500 border-b">
-              <th class="pb-3 w-12"></th>
               <th class="pb-3">Receitas</th>
+              <th class="pb-3">Data</th>
               <th class="pb-3">Valor</th>
               <th class="pb-3 w-12"></th>
             </tr>
@@ -50,10 +53,8 @@
           <tbody>
             <% @incomes.each do |income| %>
               <tr class="border-b border-gray-100 hover:bg-gray-50">
-                <td class="py-3">
-                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-green-500 focus:ring-green-500">
-                </td>
                 <td class="py-3 text-gray-800"><%= income.name %></td>
+                <td class="py-3 text-gray-600"><%= l(income.received_date, format: :short) %></td>
                 <td class="py-3"><%= format_brl(income.value) %></td>
                 <td class="py-3">
                   <button type="button"
@@ -61,6 +62,7 @@
                           data-income-modal-id-param="<%= income.id %>"
                           data-income-modal-name-param="<%= income.name %>"
                           data-income-modal-value-param="<%= income.value %>"
+                          data-income-modal-received-date-param="<%= income.received_date %>"
                           class="text-green-500 hover:text-green-600">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />

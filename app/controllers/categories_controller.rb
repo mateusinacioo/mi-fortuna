@@ -1,5 +1,8 @@
 class CategoriesController < ApplicationController
+  include SidebarData
+
   before_action :set_category, only: %i[update destroy]
+  before_action :set_period, :set_sidebar_data, only: [ :index ]
 
   def index
     @categories = current_user.categories.order(name: :asc)

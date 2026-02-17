@@ -1,4 +1,8 @@
 class Users::RegistrationsController < Devise::RegistrationsController
+  include SidebarData
+
+  before_action :set_period, :set_sidebar_data, only: [ :edit ]
+
   protected
 
   def update_resource(resource, params)

@@ -4,8 +4,8 @@
 
   <!-- Modal Content -->
   <div class="fixed inset-0 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md relative">
-      <!-- Botão Fechar -->
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md relative max-h-[90vh] overflow-y-auto">
+      <!-- Botao Fechar -->
       <button type="button"
               data-action="click->income-modal#close"
               class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
@@ -20,17 +20,16 @@
       </div>
 
       <!-- Form -->
-      <form data-income-modal-target="form" data-action="submit->income-modal#submit" class="px-6 pb-6">
-        <input type="hidden" data-income-modal-target="id">
-
-        <div data-income-modal-target="errors" class="hidden bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
-          <p class="text-sm text-red-700"></p>
-        </div>
+      <%= form_with url: incomes_path, method: :post, local: true, class: "px-6 pb-6",
+          data: { income_modal_target: "form", action: "income-modal#submitForm" } do |f| %>
+        <input type="hidden" name="_method" data-income-modal-target="method" value="post">
+        <input type="hidden" data-income-modal-target="id" name="id">
 
         <div class="mb-4">
           <label for="income-name" class="block text-sm text-gray-600 mb-1">Nome da receita</label>
           <input type="text"
                  id="income-name"
+                 name="income[name]"
                  data-income-modal-target="name"
                  class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
                  required>
@@ -42,6 +41,7 @@
             <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">R$</span>
             <input type="text"
                    id="income-value"
+                   name="income[value]"
                    data-income-modal-target="value"
                    data-controller="currency-input"
                    class="w-full bg-green-50 border-0 rounded-lg pl-12 pr-4 py-3 focus:ring-2 focus:ring-green-500"
@@ -50,10 +50,62 @@
           </div>
         </div>
 
+        <div class="mb-4">
+          <label for="income-received-date" class="block text-sm text-gray-600 mb-1">Data de recebimento</label>
+          <input type="date"
+                 id="income-received-date"
+                 name="income[received_date]"
+                 data-income-modal-target="receivedDate"
+                 class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                 required>
+        </div>
+
+        <!-- Repetir -->
+        <div class="mb-4 p-4 bg-gray-50 rounded-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span class="text-sm text-gray-700">Repetir</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox"
+                     name="income[recurring]"
+                     value="true"
+                     data-income-modal-target="recurring"
+                     data-action="change->income-modal#toggleRecurring"
+                     class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+            </label>
+          </div>
+
+          <!-- Campos de recorrencia (ocultos por padrao) -->
+          <div data-income-modal-target="recurringFields" class="hidden mt-4 pt-4 border-t border-gray-200">
+            <div class="flex items-center gap-3">
+              <input type="number"
+                     name="income[recurring_count]"
+                     data-income-modal-target="recurringCount"
+                     min="1"
+                     value="2"
+                     class="w-20 bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+              <span class="text-sm text-gray-600">vezes</span>
+              <select name="income[recurring_interval]"
+                      data-income-modal-target="recurringInterval"
+                      class="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option value="days">Dias</option>
+                <option value="weeks">Semanas</option>
+                <option value="months" selected>Meses</option>
+                <option value="years">Anos</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
         <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition cursor-pointer">
           Salvar
         </button>
-      </form>
+      <% end %>
     </div>
   </div>
 </div>

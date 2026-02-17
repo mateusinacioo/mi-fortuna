@@ -59,14 +59,14 @@ end
 
 # Receitas
 incomes_data = [
-  { name: "Salário 1", value: 4000.00 },
-  { name: "Salário 2", value: 2000.00 }
+  { name: "Salário 1", value: 4000.00, received_date: Date.new(2026, 2, 5) },
+  { name: "Salário 2", value: 2000.00, received_date: Date.new(2026, 2, 20) }
 ]
 
 puts "Criando receitas..."
 
 incomes_data.each do |data|
-  user.incomes.create!(name: data[:name], value: data[:value])
+  user.incomes.create!(name: data[:name], value: data[:value], received_date: data[:received_date])
   puts "  - #{data[:name]}: R$ #{data[:value]}"
 end
 

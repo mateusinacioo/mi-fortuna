@@ -1,12 +1,5 @@
 <% content_for :full_width, true %>
 
-<%
-  month_names = [
-    nil, "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
-  ]
-%>
-
 <div class="min-h-[calc(100vh-64px)] flex">
   <%= render "shared/sidebar" %>
 
@@ -16,45 +9,11 @@
         <div class="p-8 pb-6">
           <h1 class="text-xl font-semibold text-gray-800 text-center mb-6">Orçamento Mensal</h1>
 
-          <!-- Seletores e Botões -->
-          <div class="flex items-end gap-4" data-controller="budget-selector" data-budget-selector-base-path-value="<%= budgets_path %>">
-            <!-- Seletor de Mês -->
-            <div>
-              <label class="block text-xs text-gray-500 mb-1">Mês</label>
-              <div class="relative">
-                <select data-budget-selector-target="month" data-action="change->budget-selector#changeDate" class="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
-                  <% (1..12).each do |m| %>
-                    <option value="<%= m %>" <%= "selected" if m == @month %>><%= month_names[m] %></option>
-                  <% end %>
-                </select>
-                <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
-                  <svg class="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
-              </div>
-            </div>
+          <!-- Navegador de Meses -->
+          <%= render "shared/month_navigator", base_path: budgets_path, year: @year, month: @month %>
 
-            <!-- Seletor de Ano -->
-            <div>
-              <label class="block text-xs text-gray-500 mb-1">Ano</label>
-              <div class="relative">
-                <select data-budget-selector-target="year" data-action="change->budget-selector#changeDate" class="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
-                  <% ((Date.current.year - 2)..(Date.current.year + 2)).each do |y| %>
-                    <option value="<%= y %>" <%= "selected" if y == @year %>><%= y %></option>
-                  <% end %>
-                </select>
-                <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
-                  <svg class="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex-1"></div>
-
-            <!-- Botão Copiar Mês Anterior -->
+          <!-- Botão Copiar Mês Anterior -->
+          <div class="flex justify-end mt-6">
             <%= button_to copy_previous_budgets_path(year: @year, month: @month), method: :post, class: "bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition flex items-center gap-2" do %>
               <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
