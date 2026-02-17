@@ -1,0 +1,138 @@
+<div data-expense-modal-target="modal" class="fixed inset-0 z-50 hidden">
+  <!-- Overlay -->
+  <div class="fixed inset-0 bg-black/50" data-action="click->expense-modal#closeOnOverlay"></div>
+
+  <!-- Modal Content -->
+  <div class="fixed inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg relative max-h-[90vh] overflow-y-auto">
+      <!-- Botão Fechar -->
+      <button type="button"
+              data-action="click->expense-modal#close"
+              class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Header -->
+      <div class="p-6 pb-4">
+        <h2 class="text-lg font-semibold text-gray-800 text-center">Despesa</h2>
+      </div>
+
+      <!-- Form -->
+      <%= form_with url: expenses_path, method: :post, local: true, class: "px-6 pb-6",
+          data: { expense_modal_target: "form", action: "submit->expense-modal#submitForm" } do |f| %>
+        <input type="hidden" name="_method" data-expense-modal-target="method" value="post">
+        <input type="hidden" name="id" data-expense-modal-target="id" value="">
+
+        <!-- Nome -->
+        <div class="mb-4">
+          <label class="block text-sm text-gray-600 mb-1">Nome da despesa</label>
+          <input type="text"
+                 name="expense[name]"
+                 data-expense-modal-target="name"
+                 class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                 placeholder="Ex: Conta de luz, Supermercado"
+                 required>
+        </div>
+
+        <!-- Valor -->
+        <div class="mb-4">
+          <label class="block text-sm text-gray-600 mb-1">Valor</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">R$</span>
+            <input type="text"
+                   name="expense[value]"
+                   data-expense-modal-target="value"
+                   class="w-full bg-green-50 border-0 rounded-lg pl-12 pr-4 py-3 focus:ring-2 focus:ring-green-500"
+                   placeholder="0,00"
+                   required>
+          </div>
+        </div>
+
+        <!-- Categoria -->
+        <div class="mb-4">
+          <label class="block text-sm text-gray-600 mb-1">Categoria</label>
+          <select name="expense[category_id]"
+                  data-expense-modal-target="category"
+                  class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                  required>
+            <option value="">Selecione</option>
+            <% @categories.each do |category| %>
+              <option value="<%= category.id %>"><%= category.name %></option>
+            <% end %>
+          </select>
+        </div>
+
+        <!-- Data e Status -->
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">Data da compra</label>
+            <input type="date"
+                   name="expense[purchase_date]"
+                   data-expense-modal-target="purchaseDate"
+                   class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                   required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">Status</label>
+            <select name="expense[status]"
+                    data-expense-modal-target="status"
+                    class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                    required>
+              <option value="paid">Pago</option>
+              <option value="scheduled">Agendado</option>
+              <option value="pending">Pendente</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Repetir -->
+        <div class="mb-4 p-4 bg-gray-50 rounded-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span class="text-sm text-gray-700">Repetir</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox"
+                     name="expense[recurring]"
+                     value="true"
+                     data-expense-modal-target="recurring"
+                     data-action="change->expense-modal#toggleRecurring"
+                     class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+            </label>
+          </div>
+
+          <!-- Campos de recorrência (ocultos por padrão) -->
+          <div data-expense-modal-target="recurringFields" class="hidden mt-4 pt-4 border-t border-gray-200">
+            <div class="flex items-center gap-3">
+              <input type="number"
+                     name="expense[recurring_count]"
+                     data-expense-modal-target="recurringCount"
+                     min="1"
+                     value="2"
+                     class="w-20 bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+              <span class="text-sm text-gray-600">vezes</span>
+              <select name="expense[recurring_interval]"
+                      data-expense-modal-target="recurringInterval"
+                      class="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option value="days">Dias</option>
+                <option value="weeks">Semanas</option>
+                <option value="months" selected>Meses</option>
+                <option value="years">Anos</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition cursor-pointer">
+          Salvar
+        </button>
+      <% end %>
+    </div>
+  </div>
+</div>

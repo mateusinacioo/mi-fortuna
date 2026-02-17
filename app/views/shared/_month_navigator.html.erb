@@ -1,0 +1,74 @@
+<%
+  month_names = [
+    nil, "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+  ]
+
+  prev_month = month == 1 ? 12 : month - 1
+  prev_year = month == 1 ? year - 1 : year
+  next_month = month == 12 ? 1 : month + 1
+  next_year = month == 12 ? year + 1 : year
+%>
+
+<div class="flex items-center justify-center gap-4"
+     data-controller="month-navigator"
+     data-month-navigator-base-path-value="<%= base_path %>"
+     data-month-navigator-year-value="<%= year %>"
+     data-month-navigator-month-value="<%= month %>">
+
+  <!-- Seta Esquerda -->
+  <button type="button"
+          data-action="click->month-navigator#previous"
+          class="p-2 text-gray-400 hover:text-gray-600 transition">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+
+  <!-- Mês Anterior -->
+  <button type="button"
+          data-action="click->month-navigator#goToMonth"
+          data-month="<%= prev_month %>"
+          data-year="<%= prev_year %>"
+          class="px-6 py-2 text-sm text-gray-400 hover:text-gray-600 transition min-w-24 text-center">
+    <%= month_names[prev_month] %>
+  </button>
+
+  <!-- Mês Atual (selecionado) -->
+  <div class="px-8 py-2 bg-green-500 text-white rounded-full text-sm font-medium min-w-28 text-center">
+    <%= month_names[month] %>
+  </div>
+
+  <!-- Próximo Mês -->
+  <button type="button"
+          data-action="click->month-navigator#goToMonth"
+          data-month="<%= next_month %>"
+          data-year="<%= next_year %>"
+          class="px-6 py-2 text-sm text-gray-400 hover:text-gray-600 transition min-w-24 text-center">
+    <%= month_names[next_month] %>
+  </button>
+
+  <!-- Seta Direita -->
+  <button type="button"
+          data-action="click->month-navigator#next"
+          class="p-2 text-gray-400 hover:text-gray-600 transition">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+
+  <!-- Seletor de Ano -->
+  <div class="ml-4 relative">
+    <select data-action="change->month-navigator#changeYear"
+            class="appearance-none bg-white border border-gray-300 rounded-lg px-3 py-1.5 pr-8 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+      <% ((Date.current.year - 2)..(Date.current.year + 2)).each do |y| %>
+        <option value="<%= y %>" <%= "selected" if y == year %>><%= y %></option>
+      <% end %>
+    </select>
+    <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+      <svg class="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  </div>
+</div>

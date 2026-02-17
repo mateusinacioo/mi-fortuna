@@ -232,3 +232,18 @@ pt-BR:
       created: Categoria criada com sucesso
       updated: Categoria atualizada com sucesso
       destroyed: Categoria excluída com sucesso
+  cards:
+    flash:
+      created: Cartão criado com sucesso
+      updated: Cartão atualizado com sucesso
+      destroyed: Cartão excluído com sucesso
+  incomes:
+    flash:
+      created: Receita criada com sucesso
+      updated: Receita atualizada com sucesso
+      destroyed: Receita excluída com sucesso
+  expenses:
+    flash:
+      created: Despesa criada com sucesso
+      updated: Despesa atualizada com sucesso
+      destroyed: Despesa excluída com sucesso

@@ -1,0 +1,166 @@
+<% content_for :full_width, true %>
+
+<div class="min-h-[calc(100vh-64px)] flex" data-controller="expense-modal tabs" data-action="keydown@window->expense-modal#closeOnEscape">
+  <%= render "shared/sidebar" %>
+
+  <div class="flex-1 p-6 pb-20">
+    <div class="bg-white rounded-2xl shadow-sm h-full flex flex-col">
+      <!-- Cabeçalho -->
+      <div class="p-8 pb-6">
+        <!-- Abas como título -->
+        <div class="flex justify-center mb-6">
+          <div class="inline-flex bg-green-50 rounded-full p-1">
+            <button type="button"
+                    data-tabs-target="tab"
+                    data-tab-index="0"
+                    data-action="click->tabs#select"
+                    class="px-8 py-2 text-lg font-semibold rounded-full transition bg-green-500 text-white">
+              Visão Geral
+            </button>
+            <button type="button"
+                    data-tabs-target="tab"
+                    data-tab-index="1"
+                    data-action="click->tabs#select"
+                    class="px-8 py-2 text-lg font-semibold rounded-full transition text-gray-600 hover:text-gray-800">
+              Despesas
+            </button>
+          </div>
+        </div>
+
+        <!-- Navegador de Meses -->
+        <%= render "shared/month_navigator", base_path: expenses_path, year: @year, month: @month %>
+
+        <div class="flex items-center justify-between gap-4 mt-6">
+          <!-- Campo de Pesquisa -->
+          <%= form_with url: expenses_path(year: @year, month: @month), method: :get, local: true, class: "flex gap-2 items-center" do |f| %>
+            <%= hidden_field_tag :year, @year %>
+            <%= hidden_field_tag :month, @month %>
+            <%= text_field_tag :search, params[:search],
+                placeholder: "Pesquisar despesa...",
+                class: "w-64 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" %>
+            <button type="submit" class="h-10 bg-green-500 text-white px-4 rounded-lg hover:bg-green-600 transition">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+          <% end %>
+
+          <!-- Botão Criar Novo -->
+          <button type="button"
+                  data-action="click->expense-modal#open"
+                  class="h-10 bg-green-500 text-white px-4 rounded-lg hover:bg-green-600 transition flex items-center gap-2">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Criar Novo
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel: Visao Geral -->
+      <div data-tabs-target="panel" class="flex-1 px-8 overflow-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="text-left text-sm text-gray-500 border-b">
+              <th class="pb-3">Categorias</th>
+              <th class="pb-3 text-right">Teto de Gastos</th>
+              <th class="pb-3 text-right">Gastos</th>
+              <th class="pb-3 text-right">Val. Restante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @categories.each do |category| %>
+              <%
+                expense_data = @expenses_by_category.find { |e| e.category_id == category.id }
+                total_spent = expense_data&.total_spent || 0
+                budget = @budgets_by_category[category.id]
+                budget_value = budget&.value || 0
+                remaining = budget_value - total_spent
+              %>
+              <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="py-3 text-gray-800"><%= category.name %></td>
+                <td class="py-3 text-right text-gray-600"><%= format_brl(budget_value) %></td>
+                <td class="py-3 text-right text-red-500"><%= format_brl(total_spent) %></td>
+                <td class="py-3 text-right <%= remaining >= 0 ? 'text-green-600' : 'text-red-500' %>">
+                  <%= format_brl(remaining) %>
+                </td>
+              </tr>
+            <% end %>
+            <% if @categories.empty? %>
+              <tr>
+                <td colspan="4" class="py-8 text-center text-gray-500">Nenhuma categoria encontrada</td>
+              </tr>
+            <% end %>
+          </tbody>
+          <tfoot>
+            <tr class="border-t-2 border-gray-300 font-semibold">
+              <td class="py-3 text-gray-800">Total</td>
+              <td class="py-3 text-right text-gray-800"><%= format_brl(@total_budget) %></td>
+              <td class="py-3 text-right text-red-500"><%= format_brl(@total) %></td>
+              <td class="py-3 text-right <%= (@total_budget - @total) >= 0 ? 'text-green-600' : 'text-red-500' %>">
+                <%= format_brl(@total_budget - @total) %>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Painel: Despesas Detalhadas -->
+      <div data-tabs-target="panel" class="hidden flex-1 px-8 overflow-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="text-left text-sm text-gray-500 border-b">
+              <th class="pb-3">Despesa</th>
+              <th class="pb-3">Categoria</th>
+              <th class="pb-3">Data</th>
+              <th class="pb-3">Valor</th>
+              <th class="pb-3">Status</th>
+              <th class="pb-3 w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @expenses.each do |expense| %>
+              <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="py-3 text-gray-800"><%= expense.name %></td>
+                <td class="py-3 text-gray-600"><%= expense.category.name %></td>
+                <td class="py-3 text-gray-600"><%= l(expense.purchase_date, format: :short) %></td>
+                <td class="py-3 text-gray-800"><%= format_brl(expense.value) %></td>
+                <td class="py-3">
+                  <%= render "expenses/status_badge", expense: expense %>
+                </td>
+                <td class="py-3">
+                  <button type="button"
+                          data-action="click->expense-modal#open"
+                          data-expense-modal-id-param="<%= expense.id %>"
+                          data-expense-modal-name-param="<%= expense.name %>"
+                          data-expense-modal-value-param="<%= expense.value %>"
+                          data-expense-modal-category-id-param="<%= expense.category_id %>"
+                          data-expense-modal-purchase-date-param="<%= expense.purchase_date %>"
+                          data-expense-modal-status-param="<%= expense.status %>"
+                          class="text-green-500 hover:text-green-600">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            <% end %>
+            <% if @expenses.empty? %>
+              <tr>
+                <td colspan="7" class="py-8 text-center text-gray-500">Nenhuma despesa encontrada</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <%= render "expenses/modal" %>
+</div>
+
+<!-- Footer com Total (fixo no bottom) -->
+<div class="fixed bottom-0 left-0 right-0 bg-primary text-white px-8 py-4 flex justify-between items-center rounded-t-2xl">
+  <span class="text-lg font-medium">Total de Despesas</span>
+  <span class="text-2xl font-bold"><%= format_brl(@total) %></span>
+</div>

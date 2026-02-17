@@ -1,6 +1,7 @@
 class Category < ApplicationRecord
   belongs_to :user
   has_many :category_budgets, dependent: :destroy
+  has_many :expenses, dependent: :restrict_with_error
 
   enum :status, { active: 0, inactive: 1 }
 

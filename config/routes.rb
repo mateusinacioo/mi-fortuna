@@ -6,7 +6,9 @@ Rails.application.routes.draw do
     end
 
     resources :categories, except: [ :show, :new, :edit ]
+    resources :cards, except: [ :show, :new, :edit ]
     resources :incomes, only: [ :index, :create, :update, :destroy ]
+    resources :expenses, only: [ :index, :create, :update, :destroy ]
     resources :budgets, only: [ :index ] do
       collection do
         patch :update

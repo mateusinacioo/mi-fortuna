@@ -3,7 +3,9 @@ pt-BR:
     new: nova
     edit: editar
     categories: categorias
+    cards: cartoes
     incomes: receitas
+    expenses: despesas
     budgets: orcamento
     copy_previous: copiar_anterior
     update: atualizar
