@@ -5,6 +5,7 @@ Rails.application.routes.draw do
       get "users/passwords/check_email", to: "users/passwords#check_email", as: :check_email_users_passwords
     end
 
+    resources :accounts, except: [ :show, :new, :edit ]
     resources :categories, except: [ :show, :new, :edit ]
     resources :cards, except: [ :show, :new, :edit ]
     resources :incomes, only: [ :index, :create, :update, :destroy ]

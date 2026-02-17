@@ -2,6 +2,7 @@ pt-BR:
   routes:
     new: nova
     edit: editar
+    accounts: contas
     categories: categorias
     cards: cartoes
     incomes: receitas

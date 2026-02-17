@@ -223,6 +223,11 @@ pt-BR:
       long: "%d de %B de %Y, %H:%M"
       short: "%d de %B, %H:%M"
     pm: pm
+  accounts:
+    flash:
+      created: Conta criada com sucesso
+      updated: Conta atualizada com sucesso
+      destroyed: Conta excluída com sucesso
   budgets:
     flash:
       updated: Orçamento salvo com sucesso

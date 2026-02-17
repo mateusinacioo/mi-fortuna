@@ -5,9 +5,10 @@ class IncomesController < ApplicationController
   before_action :set_period, :set_sidebar_data, only: [ :index ]
 
   def index
-    @incomes = current_user.incomes.by_month(@year, @month).order(received_date: :desc, name: :asc)
+    @incomes = current_user.incomes.includes(:account).by_month(@year, @month).order(received_date: :desc, name: :asc)
     @incomes = @incomes.search_by_name(params[:search]) if params[:search].present?
     @total = current_user.incomes.by_month(@year, @month).sum(:value)
+    @accounts = current_user.accounts.order(name: :asc)
   end
 
   def create
@@ -44,7 +45,7 @@ class IncomesController < ApplicationController
   end
 
   def income_params
-    permitted = params.require(:income).permit(:name, :value, :received_date, :recurring, :recurring_count, :recurring_interval)
+    permitted = params.require(:income).permit(:name, :value, :received_date, :account_id, :recurring, :recurring_count, :recurring_interval)
     permitted[:value] = parse_currency(permitted[:value]) if permitted[:value].present?
     permitted
   end

@@ -1,5 +1,6 @@
 class Income < ApplicationRecord
   belongs_to :user
+  belongs_to :account, optional: true
 
   enum :recurring_interval, { days: 0, weeks: 1, months: 2, years: 3 }
 
@@ -21,20 +22,16 @@ class Income < ApplicationRecord
   private
 
   def create_recurring_incomes
-    recurring_count.times do |i|
-      next_date = case recurring_interval
-      when "days" then received_date + (i + 1).days
-      when "weeks" then received_date + (i + 1).weeks
-      when "months" then received_date + (i + 1).months
-      when "years" then received_date + (i + 1).years
+    self.class.transaction do
+      (1...recurring_count).each do |i|
+        user.incomes.create!(
+          name: name,
+          value: value,
+          received_date: received_date.advance("#{recurring_interval}": i),
+          account_id: account_id,
+          recurring: false
+        )
       end
-
-      user.incomes.create!(
-        name: name,
-        value: value,
-        received_date: next_date,
-        recurring: false
-      )
     end
   end
 end

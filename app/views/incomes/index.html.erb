@@ -46,6 +46,7 @@
             <tr class="text-left text-sm text-gray-500 border-b">
               <th class="pb-3">Receitas</th>
               <th class="pb-3">Data</th>
+              <th class="pb-3">Conta</th>
               <th class="pb-3">Valor</th>
               <th class="pb-3 w-12"></th>
             </tr>
@@ -55,6 +56,7 @@
               <tr class="border-b border-gray-100 hover:bg-gray-50">
                 <td class="py-3 text-gray-800"><%= income.name %></td>
                 <td class="py-3 text-gray-600"><%= l(income.received_date, format: :short) %></td>
+                <td class="py-3 text-gray-600"><%= income.account&.name || "—" %></td>
                 <td class="py-3"><%= format_brl(income.value) %></td>
                 <td class="py-3">
                   <button type="button"
@@ -63,6 +65,7 @@
                           data-income-modal-name-param="<%= income.name %>"
                           data-income-modal-value-param="<%= income.value %>"
                           data-income-modal-received-date-param="<%= income.received_date %>"
+                          data-income-modal-account-id-param="<%= income.account_id %>"
                           class="text-green-500 hover:text-green-600">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -73,7 +76,7 @@
             <% end %>
             <% if @incomes.empty? %>
               <tr>
-                <td colspan="4" class="py-8 text-center text-gray-500">Nenhuma receita encontrada</td>
+                <td colspan="5" class="py-8 text-center text-gray-500">Nenhuma receita encontrada</td>
               </tr>
             <% end %>
           </tbody>

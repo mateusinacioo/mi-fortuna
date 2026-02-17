@@ -60,6 +60,20 @@
                  required>
         </div>
 
+        <div class="mb-4">
+          <label class="block text-sm text-gray-600 mb-1">Conta</label>
+          <% account_options = @accounts.map { |a| { value: a.id, label: a.name, icon: a.icon_path } } %>
+          <div data-income-modal-target="accountSelect">
+            <%= render "shared/icon_select",
+                name: "income[account_id]",
+                options: account_options,
+                placeholder: "Nenhuma conta",
+                selected: "",
+                search: true,
+                required: false %>
+          </div>
+        </div>
+
         <!-- Repetir -->
         <div class="mb-4 p-4 bg-gray-50 rounded-lg">
           <div class="flex items-center justify-between">

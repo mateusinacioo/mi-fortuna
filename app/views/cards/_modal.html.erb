@@ -4,7 +4,7 @@
 
   <!-- Modal Content -->
   <div class="fixed inset-0 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md relative">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg relative max-h-[90vh] overflow-y-auto">
       <!-- Botão Fechar -->
       <button type="button"
               data-action="click->card-modal#close"
@@ -20,7 +20,8 @@
       </div>
 
       <!-- Form -->
-      <%= form_with url: cards_path, method: :post, local: true, class: "px-6 pb-6", data: { card_modal_target: "form" } do |f| %>
+      <%= form_with url: cards_path, method: :post, local: true, class: "px-6 pb-6",
+          data: { card_modal_target: "form", action: "card-modal#submitForm" } do |f| %>
         <input type="hidden" name="_method" data-card-modal-target="method" value="post">
         <input type="hidden" name="id" data-card-modal-target="id" value="">
 
@@ -35,17 +36,71 @@
                  required>
         </div>
 
-        <div class="mb-6">
-          <label for="card-due-day" class="block text-sm text-gray-600 mb-1">Dia de vencimento da fatura</label>
-          <input type="number"
-                 name="card[due_day]"
-                 id="card-due-day"
-                 data-card-modal-target="dueDay"
-                 min="1"
-                 max="31"
-                 class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
-                 placeholder="Ex: 10"
-                 required>
+        <div class="mb-4">
+          <label class="block text-sm text-gray-600 mb-1">Bandeira</label>
+          <% brand_options = Card::BRANDS.map { |code, label| { value: code, label: label, icon: "brands/#{code}.svg" } } %>
+          <div data-card-modal-target="brandSelect">
+            <%= render "shared/icon_select",
+                name: "card[brand]",
+                options: brand_options,
+                placeholder: "Selecione a bandeira",
+                selected: "",
+                required: false %>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-sm text-gray-600 mb-1">Conta para débito</label>
+          <% account_options = @accounts.map { |a| { value: a.id, label: a.name, icon: a.icon_path } } %>
+          <div data-card-modal-target="accountSelect">
+            <%= render "shared/icon_select",
+                name: "card[account_id]",
+                options: account_options,
+                placeholder: "Selecione a conta",
+                selected: "",
+                search: true,
+                required: true %>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="card-credit-limit" class="block text-sm text-gray-600 mb-1">Limite de crédito</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">R$</span>
+            <input type="text"
+                   name="card[credit_limit]"
+                   id="card-credit-limit"
+                   data-card-modal-target="creditLimit"
+                   class="w-full bg-green-50 border-0 rounded-lg pl-12 pr-4 py-3 focus:ring-2 focus:ring-green-500"
+                   placeholder="0,00">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div>
+            <label for="card-closing-day" class="block text-sm text-gray-600 mb-1">Dia de fechamento</label>
+            <input type="number"
+                   name="card[closing_day]"
+                   id="card-closing-day"
+                   data-card-modal-target="closingDay"
+                   min="1"
+                   max="31"
+                   class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                   placeholder="Ex: 1"
+                   required>
+          </div>
+          <div>
+            <label for="card-due-day" class="block text-sm text-gray-600 mb-1">Dia de vencimento</label>
+            <input type="number"
+                   name="card[due_day]"
+                   id="card-due-day"
+                   data-card-modal-target="dueDay"
+                   min="1"
+                   max="31"
+                   class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                   placeholder="Ex: 10"
+                   required>
+          </div>
         </div>
 
         <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition cursor-pointer">
