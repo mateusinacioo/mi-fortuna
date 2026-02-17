@@ -43,22 +43,40 @@
         <table class="w-full">
           <thead>
             <tr class="text-left text-sm text-gray-500 border-b">
+              <th class="pb-3">Bandeira</th>
               <th class="pb-3">Nome do Cartão</th>
-              <th class="pb-3">Dia de Vencimento</th>
+              <th class="pb-3">Conta para débito</th>
+              <th class="pb-3">Fechamento</th>
+              <th class="pb-3">Vencimento</th>
+              <th class="pb-3">Limite</th>
               <th class="pb-3 w-12"></th>
             </tr>
           </thead>
           <tbody>
             <% @cards.each do |card| %>
               <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="py-3">
+                  <% if card.brand_icon_path %>
+                    <%= image_tag card.brand_icon_path, class: "h-8 w-auto", alt: card.brand_label %>
+                  <% else %>
+                    <span class="text-gray-400">-</span>
+                  <% end %>
+                </td>
                 <td class="py-3 text-gray-800"><%= card.name %></td>
+                <td class="py-3 text-gray-600"><%= card.account.name %></td>
+                <td class="py-3 text-gray-600">Dia <%= card.closing_day %></td>
                 <td class="py-3 text-gray-600">Dia <%= card.due_day %></td>
+                <td class="py-3 text-gray-600"><%= card.credit_limit ? format_brl(card.credit_limit) : "-" %></td>
                 <td class="py-3">
                   <button type="button"
                           data-action="click->card-modal#open"
                           data-card-modal-id-param="<%= card.id %>"
                           data-card-modal-name-param="<%= card.name %>"
                           data-card-modal-due-day-param="<%= card.due_day %>"
+                          data-card-modal-closing-day-param="<%= card.closing_day %>"
+                          data-card-modal-credit-limit-param="<%= card.credit_limit %>"
+                          data-card-modal-brand-param="<%= card.brand %>"
+                          data-card-modal-account-id-param="<%= card.account_id %>"
                           class="text-green-500 hover:text-green-600">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -69,7 +87,7 @@
             <% end %>
             <% if @cards.empty? %>
               <tr>
-                <td colspan="3" class="py-8 text-center text-gray-500">Nenhum cartão encontrado</td>
+                <td colspan="7" class="py-8 text-center text-gray-500">Nenhum cartão encontrado</td>
               </tr>
             <% end %>
           </tbody>

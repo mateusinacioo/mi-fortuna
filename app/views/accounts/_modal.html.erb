@@ -1,0 +1,76 @@
+<div data-account-modal-target="modal" class="fixed inset-0 z-50 hidden">
+  <!-- Overlay -->
+  <div class="fixed inset-0 bg-black/50" data-action="click->account-modal#closeOnOverlay"></div>
+
+  <!-- Modal Content -->
+  <div class="fixed inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md relative">
+      <!-- Botão Fechar -->
+      <button type="button"
+              data-action="click->account-modal#close"
+              class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Header -->
+      <div class="p-6 pb-4">
+        <h2 class="text-lg font-semibold text-gray-800 text-center">Conta</h2>
+      </div>
+
+      <!-- Form -->
+      <%= form_with url: accounts_path, method: :post, local: true, class: "px-6 pb-6",
+          data: { account_modal_target: "form" } do |f| %>
+        <input type="hidden" name="_method" data-account-modal-target="method" value="post">
+        <input type="hidden" name="id" data-account-modal-target="id" value="">
+
+        <div class="mb-4">
+          <label class="block text-sm text-gray-600 mb-1">Banco / Instituição</label>
+          <% bank_options = Account::BANKS.map { |code, label| { value: code, label: label, icon: "banks/#{code}.svg" } } %>
+          <div data-account-modal-target="iconSelect">
+            <%= render "shared/icon_select",
+                name: "account[icon]",
+                options: bank_options,
+                placeholder: "Selecione o banco",
+                selected: "",
+                search: true,
+                required: false %>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="account-name" class="block text-sm text-gray-600 mb-1">Nome da conta</label>
+          <input type="text"
+                 name="account[name]"
+                 id="account-name"
+                 data-account-modal-target="name"
+                 class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                 placeholder="Ex: Nubank, Bradesco, Mercado Pago"
+                 required>
+        </div>
+
+        <div class="mb-6">
+          <label for="account-type" class="block text-sm text-gray-600 mb-1">Tipo de conta</label>
+          <input type="text"
+                 name="account[account_type]"
+                 id="account-type"
+                 list="account-types"
+                 data-account-modal-target="accountType"
+                 class="w-full bg-green-50 border-0 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500"
+                 placeholder="Selecione ou digite"
+                 required>
+          <datalist id="account-types">
+            <% Account::PREDEFINED_TYPES.each do |type| %>
+              <option value="<%= type %>">
+            <% end %>
+          </datalist>
+        </div>
+
+        <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition cursor-pointer">
+          Salvar
+        </button>
+      <% end %>
+    </div>
+  </div>
+</div>

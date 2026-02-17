@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_01_24_000002) do
+ActiveRecord::Schema[8.0].define(version: 2026_02_17_000004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "accounts", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.string "account_type", default: "Carteira", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "icon"
+    t.index ["user_id", "name"], name: "index_accounts_on_user_id_and_name", unique: true
+    t.index ["user_id"], name: "index_accounts_on_user_id"
+  end
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -48,6 +59,11 @@ ActiveRecord::Schema[8.0].define(version: 2026_01_24_000002) do
     t.integer "due_day", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "closing_day", null: false
+    t.decimal "credit_limit", precision: 10, scale: 2
+    t.string "brand"
+    t.bigint "account_id", null: false
+    t.index ["account_id"], name: "index_cards_on_account_id"
     t.index ["user_id", "name"], name: "index_cards_on_user_id_and_name", unique: true
     t.index ["user_id"], name: "index_cards_on_user_id"
   end
@@ -100,6 +116,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_01_24_000002) do
     t.boolean "recurring", default: false, null: false
     t.integer "recurring_count"
     t.integer "recurring_interval"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_incomes_on_account_id"
     t.index ["user_id", "received_date"], name: "index_incomes_on_user_id_and_received_date"
     t.index ["user_id"], name: "index_incomes_on_user_id"
   end
@@ -118,12 +136,15 @@ ActiveRecord::Schema[8.0].define(version: 2026_01_24_000002) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "accounts", "users"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "cards", "accounts"
   add_foreign_key "cards", "users"
   add_foreign_key "categories", "users"
   add_foreign_key "category_budgets", "categories"
   add_foreign_key "expenses", "categories"
   add_foreign_key "expenses", "users"
+  add_foreign_key "incomes", "accounts"
   add_foreign_key "incomes", "users"
 end

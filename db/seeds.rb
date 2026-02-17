@@ -9,6 +9,7 @@ Card.destroy_all
 CategoryBudget.destroy_all
 Income.destroy_all
 Category.destroy_all
+Account.destroy_all
 User.destroy_all
 
 puts "Banco limpo!"
@@ -23,6 +24,20 @@ user = User.create!(
 )
 
 puts "Usuário criado: #{user.email}"
+
+# Contas
+accounts_data = [
+  { name: "Mercado Pago", account_type: "Carteira", icon: "mercado-pago" }
+]
+
+puts "Criando contas..."
+
+accounts_data.each do |data|
+  user.accounts.create!(name: data[:name], account_type: data[:account_type], icon: data[:icon])
+  puts "  - #{data[:name]} (#{data[:account_type]}, icon: #{data[:icon]})"
+end
+
+mercado_pago = user.accounts.find_by!(name: "Mercado Pago")
 
 # Categorias com orçamentos mensais
 categories_data = [
@@ -61,29 +76,36 @@ end
 
 # Receitas
 incomes_data = [
-  { name: "Salário 1", value: 4000.00, received_date: Date.new(2026, 2, 5) },
-  { name: "Salário 2", value: 2000.00, received_date: Date.new(2026, 2, 20) }
+  { name: "Salário 1", value: 4000.00, received_date: Date.new(2026, 2, 5), account: mercado_pago },
+  { name: "Salário 2", value: 2000.00, received_date: Date.new(2026, 2, 20), account: mercado_pago }
 ]
 
 puts "Criando receitas..."
 
 incomes_data.each do |data|
-  user.incomes.create!(name: data[:name], value: data[:value], received_date: data[:received_date])
-  puts "  - #{data[:name]}: R$ #{data[:value]}"
+  user.incomes.create!(name: data[:name], value: data[:value], received_date: data[:received_date], account: data[:account])
+  puts "  - #{data[:name]}: R$ #{data[:value]} (#{data[:account].name})"
 end
 
 # Cartões de crédito
 cards_data = [
-  { name: "Nubank", due_day: 7 },
-  { name: "C6 Bank", due_day: 10 },
-  { name: "Will", due_day: 15 }
+  { name: "Nubank", due_day: 7, closing_day: 1, brand: "mastercard", credit_limit: 5000.00, account: mercado_pago },
+  { name: "C6 Bank", due_day: 10, closing_day: 3, brand: "visa", credit_limit: 3000.00, account: mercado_pago },
+  { name: "Will", due_day: 15, closing_day: 8, brand: "visa", credit_limit: 2000.00, account: mercado_pago }
 ]
 
 puts "Criando cartões de crédito..."
 
 cards_data.each do |data|
-  user.cards.create!(name: data[:name], due_day: data[:due_day])
-  puts "  - #{data[:name]} (vencimento dia #{data[:due_day]})"
+  user.cards.create!(
+    name: data[:name],
+    due_day: data[:due_day],
+    closing_day: data[:closing_day],
+    brand: data[:brand],
+    credit_limit: data[:credit_limit],
+    account: data[:account]
+  )
+  puts "  - #{data[:name]} (#{data[:brand]}, vencimento dia #{data[:due_day]}, fechamento dia #{data[:closing_day]})"
 end
 
 puts "Seed concluído!"

@@ -5,8 +5,9 @@ class CardsController < ApplicationController
   before_action :set_period, :set_sidebar_data, only: [ :index ]
 
   def index
-    @cards = current_user.cards.order(name: :asc)
+    @cards = current_user.cards.includes(:account).order(name: :asc)
     @cards = @cards.search_by_name(params[:search]) if params[:search].present?
+    @accounts = current_user.accounts.order(name: :asc)
   end
 
   def create
@@ -39,6 +40,12 @@ class CardsController < ApplicationController
   end
 
   def card_params
-    params.require(:card).permit(:name, :due_day)
+    permitted = params.require(:card).permit(:name, :due_day, :closing_day, :credit_limit, :brand, :account_id)
+    permitted[:credit_limit] = parse_currency(permitted[:credit_limit]) if permitted[:credit_limit].present?
+    permitted
+  end
+
+  def parse_currency(value)
+    value.to_s.gsub(".", "").gsub(",", ".").to_d
   end
 end
